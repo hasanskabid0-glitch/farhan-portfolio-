@@ -314,12 +314,61 @@
             </a>
 
         </div>
+        <!-- Contact Form -->
+<section id="contact" class="contact-section">
+    <h2>Contact Me</h2>
+    <p>Have a question or want to work together? Send me a message!</p>
+
+    <form id="contactForm">
+        <input
+            type="text"
+            id="name"
+            placeholder="Your Full Name"
+            minlength="2"
+            maxlength="100"
+            required
+        >
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Your Email Address"
+            maxlength="254"
+            required
+        >
+
+        <input
+            type="text"
+            id="subject"
+            placeholder="Subject"
+            minlength="2"
+            maxlength="150"
+            required
+        >
+
+        <textarea
+            id="message"
+            placeholder="Write your message..."
+            minlength="5"
+            maxlength="3000"
+            required
+        ></textarea>
+
+        <button type="submit" id="submitBtn">
+            Send Message
+        </button>
+
+        <p id="formStatus" role="status"></p>
+    </form>
+</section>
 
     </section>
 
     <footer>
         <p>&copy; 2026 Abid. Built with passion and code.</p>
     </footer>
+        <!-- Supabase JavaScript Library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <script src="script.js"></script>
 
