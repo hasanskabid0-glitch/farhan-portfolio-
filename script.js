@@ -392,3 +392,79 @@ if (openTerm && closeTerm && termModal) {
     });
 
 }
+// ==================================
+// SUPABASE BACKEND CONNECTION
+// ==================================
+
+const SUPABASE_URL = "https://dgejytcvtsgsplbvtrf.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_sUg7hnFOyQY752cQVbeXPg_xPQwiA4l";
+
+const portfolioSupabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+
+// ==================================
+// CONTACT FORM SUBMISSION
+// ==================================
+
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+
+    contactForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const submitBtn = document.getElementById("submitBtn");
+        const formStatus = document.getElementById("formStatus");
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const subject = document.getElementById("subject").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+
+        formStatus.textContent = "";
+
+        try {
+
+            const { error } = await portfolioSupabase
+                .from("contact_messages")
+                .insert([
+                    {
+                        name: name,
+                        email: email,
+                        subject: subject,
+                        message: message
+                    }
+                ]);
+
+            if (error) {
+                throw error;
+            }
+
+            formStatus.textContent = "Message sent successfully!";
+            contactForm.reset();
+
+        } catch (error) {
+
+            console.error("Submission error:", error);
+
+            formStatus.textContent =
+                "Something went wrong. Please try again.";
+
+        } finally {
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send Message";
+
+        }
+
+    });
+
+}
